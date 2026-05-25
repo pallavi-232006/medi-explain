@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="MediExplain – Understand your medical reports in plain English with interactive 3D anatomy visualization."
+    />
+    <title>MediExplain | Medical Report Visualizer</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- App Styles -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+
+    <!-- ═══════════════════════════════════════════════
+         THREE.JS CANVAS  (renders behind everything)
+    ════════════════════════════════════════════════ -->
+    <div id="canvas-container"></div>
+
+    <!-- ═══════════════════════════════════════════════
+         FLOATING GLASSMORPHISM PANEL
+    ════════════════════════════════════════════════ -->
+    <aside class="glass-panel" role="complementary" aria-label="Medical report input and results">
+
+      <!-- Header -->
+      <header class="panel-header">
+        <div class="logo-mark">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <circle cx="14" cy="14" r="13" stroke="url(#logoGrad)" stroke-width="2"/>
+            <path d="M14 7v14M7 14h14" stroke="url(#logoGrad)" stroke-width="2.5" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#00ffff"/>
+                <stop offset="1" stop-color="#7c3aed"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="header-text">
+          <h1 class="app-title">MediExplain</h1>
+          <p class="app-subtitle">AI-Powered Medical Translator</p>
+        </div>
+      </header>
+
+      <div class="divider"></div>
+
+      <!-- Input Section -->
+      <section class="input-section" aria-label="Medical report input">
+        <label for="medical-input" class="input-label">
+          <span class="label-icon">📋</span>
+          Paste your medical report
+        </label>
+        <textarea
+          id="medical-input"
+          class="medical-textarea"
+          placeholder="Paste clinical notes, lab results, or a diagnosis here…&#10;&#10;e.g. &quot;The patient presents with mild hepatomegaly and elevated ALT levels, suggesting early-stage hepatic steatosis.&quot;"
+          rows="8"
+          aria-label="Medical report text input"
+          spellcheck="false"
+        ></textarea>
+
+        <button id="translate-btn" class="translate-btn" aria-label="Translate and visualize medical report">
+          <span class="btn-icon">✦</span>
+          <span class="btn-text">Translate &amp; Visualize</span>
+          <span class="btn-loader" aria-hidden="true"></span>
+        </button>
+      </section>
+
+      <div class="divider"></div>
+
+      <!-- Results Section -->
+      <section class="results-section" aria-label="Simplified results" aria-live="polite">
+        <ul id="results-list" class="results-list">
+          <li class="results-placeholder">
+            <div class="placeholder-icon">🔬</div>
+            <p>Your simplified summary will appear here once you click <strong>Translate &amp; Visualize</strong>.</p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Footer -->
+      <footer class="panel-footer">
+        <p>Powered by <span class="accent">Gemini AI</span> &amp; <span class="accent">Three.js</span></p>
+      </footer>
+
+    </aside>
+
+    <!-- ═══════════════════════════════════════════════
+         THREE.JS  (core + loaders via CDN — v0.160.0)
+    ════════════════════════════════════════════════ -->
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+
+    <!-- App Logic (module so it can use import) -->
+    <script type="module" src="app.js"></script>
+
+  </body>
+</html>
